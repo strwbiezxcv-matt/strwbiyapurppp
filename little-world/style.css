@@ -1,0 +1,55 @@
+:root{--cream:#f4effa;--ink:#3a3057;--teal:#7fa384;--gold:#c9a24a;--glass:rgba(244,240,252,.78)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(165deg,#cdbff0,#e6def6 48%,#cfe3d6)}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+
+header{position:fixed;top:12px;left:12px;display:flex;align-items:center;gap:14px;font-size:15px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid rgba(58,48,87,.15);background:var(--glass);
+  font-size:22px;color:var(--ink);cursor:pointer;backdrop-filter:blur(6px)}
+
+.pill{position:fixed;top:72px;left:12px;padding:10px 14px;border-radius:999px;font:600 13px 'Nunito Sans',sans-serif;
+  color:var(--ink);background:var(--glass);border:1px solid rgba(58,48,87,.12);backdrop-filter:blur(6px);display:flex;align-items:center;gap:6px}
+.dots{display:flex;gap:5px;margin-left:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(58,48,87,.18);transition:background .3s,transform .3s}
+.dots i.on{background:var(--gold);transform:scale(1.25)}
+
+.card{position:fixed;top:126px;left:12px;width:270px;padding:18px 16px 14px;border-radius:24px;background:var(--cream);
+  border:1px solid rgba(58,48,87,.1)}
+.card small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;opacity:.8}
+.card h1{font:500 25px/1.2 'Newsreader',Georgia,serif;margin:8px 0 12px}
+.card .pill{position:static;cursor:pointer;background:transparent;font-weight:400}
+.card .pill:hover{background:rgba(127,163,132,.2)}
+
+
+#nums{position:fixed;left:10px;bottom:10px;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--glass)}
+#nums button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(58,48,87,.1);font:600 15px 'Nunito Sans',sans-serif;
+  color:var(--ink);cursor:pointer;transition:background .3s}
+#nums button.got{background:var(--gold);color:#fff}
+
+#cap{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);text-align:center;pointer-events:none;width:min(80vw,420px)}
+#cap small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+#cap p{font:italic 400 22px 'Newsreader',Georgia,serif;margin-top:4px;transition:opacity .6s}
+
+@media (max-width:600px){.card{width:230px}#cap p{font-size:18px}}
+
+#fade{position:fixed;inset:0;background:#2e2447;opacity:0;pointer-events:none;transition:opacity .38s;z-index:9}
+#art{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);width:min(92vw,460px);padding:16px 20px;border-radius:22px;background:var(--cream);text-align:center;opacity:0;pointer-events:none;transition:opacity .4s;z-index:5}
+#art.on{opacity:1}#art.on button{pointer-events:auto}
+#art small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+#art h2{font:500 24px/1.2 'Newsreader',Georgia,serif;margin:6px 0}#art p{font-size:14px;opacity:.85;margin-bottom:10px}
+#art button{border:0;border-radius:999px;padding:8px 18px;background:var(--teal);color:#fff;font:600 13px 'Nunito Sans',sans-serif;cursor:pointer}
+.dark #cap,.dark header{color:#f4effa}
+canvas{touch-action:none;cursor:pointer}
+html,body{overscroll-behavior:none;user-select:none;-webkit-user-select:none;height:100dvh}
+.tip{font-size:11px;opacity:.65;margin-top:10px;line-height:1.4}
+@media (max-width:600px),(max-height:520px){
+ header{top:max(10px,env(safe-area-inset-top));left:10px;font-size:14px}.round{width:40px;height:40px;font-size:19px}
+ #mem{top:58px;left:10px;padding:8px 12px;font-size:12px}
+ .card{top:104px;left:10px;width:200px;padding:12px 13px 10px;border-radius:20px}.card h1{font-size:19px;margin:5px 0 8px}.card small{font-size:9.5px}.card .pill{padding:7px 11px;font-size:12px}
+ #nums{left:10px;bottom:max(10px,env(safe-area-inset-bottom))}#nums button{width:40px;height:40px}
+ #cap{bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px));width:86vw}#cap p{font-size:17px}
+ #art{bottom:max(14px,env(safe-area-inset-bottom));padding:13px 16px}#art h2{font-size:20px}
+}
+@media (max-height:520px){.card small,.tip{display:none}.card{width:190px}}

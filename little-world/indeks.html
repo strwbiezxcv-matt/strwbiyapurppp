@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Our Little World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<header>
+  <button class="round" aria-label="Back">&larr;</button>
+  <b>Our Little World</b>
+</header>
+
+<div class="pill" id="mem">&#10047; Memories <span id="cnt">0</span>/3 <span class="dots"><i></i><i></i><i></i></span></div>
+
+<section class="card">
+  <small>Five gardens &middot; one little world</small>
+  <h1 id="zone">The Star Observatory</h1>
+  <button class="pill" id="map">Map &middot; <span id="zi">1</span>/5 &nearr;</button>
+  <p class="tip">Tap to walk &middot; drag to look around &middot; pinch or scroll to zoom</p>
+</section>
+
+
+<nav id="nums">
+  <button>01</button><button>02</button><button>03</button>
+</nav>
+
+<div id="cap"><small>&#10023; A little discovery</small><p id="msg">Every road led me to you</p></div>
+
+<div id="fade"></div>
+<div id="art"><small id="at"></small><h2 id="ah"></h2><p id="ap"></p><button id="ax">Back &#10005;</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+<script src="photos.js"></script>
+<script src="holiday.js"></script>
+</body>
+</html>
